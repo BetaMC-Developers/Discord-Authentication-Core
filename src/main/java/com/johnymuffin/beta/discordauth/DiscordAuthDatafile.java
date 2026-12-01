@@ -187,6 +187,31 @@ public class DiscordAuthDatafile {
         }
     }
 
+    /**
+     * Updates the stored username of a linked player.
+     *
+     * @return {@code true} if the player is linked and the stored name changed
+     */
+    public boolean renameLinkedUser(UUID uuid, String newName) {
+        HashMap<String, String> entry = discordAuthDatabase.get(uuid.toString());
+        if (entry == null || newName == null || newName.equals(entry.get("username"))) {
+            return false;
+        }
+        entry.put("username", newName);
+        return true;
+    }
+
+    /**
+     * Moves the link of {@code oldId} to {@code newId} without firing link or
+     * unlink events. The caller must make sure {@code newId} is not linked.
+     */
+    public void rekeyLinkedUser(UUID oldId, UUID newId) {
+        HashMap<String, String> entry = discordAuthDatabase.remove(oldId.toString());
+        if (entry != null) {
+            discordAuthDatabase.put(newId.toString(), entry);
+        }
+    }
+
     public void saveConfig() {
         config.setProperty("authentication", discordAuthDatabase);
         config.save();

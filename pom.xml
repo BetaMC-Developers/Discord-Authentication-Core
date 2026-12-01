@@ -6,7 +6,7 @@
 
     <groupId>com.johnymuffin.beta</groupId>
     <artifactId>discordauth</artifactId>
-    <version>1.2.0</version>
+    <version>1.2.1</version>
     <name>Discord-Authentication-Core</name>
     <description>A Discord account linking plugin for Poseidon servers.</description>
 

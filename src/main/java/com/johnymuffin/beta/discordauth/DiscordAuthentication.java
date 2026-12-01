@@ -65,6 +65,9 @@ public class DiscordAuthentication extends JavaPlugin {
         // Update Last Known Username Logic
         getServer().getPluginManager().registerEvents(new DiscordAuthListener(plugin), plugin);
 
+        // Migrate links when a player's name or UUID changes
+        getServer().getPluginManager().registerEvents(new ProfileMigrationListener(plugin), plugin);
+
 
     }
 
